@@ -36,7 +36,7 @@ No build step — it is static HTML/CSS/JS.
 - **Saved data** lives under the `localStorage` key `mft-hours:v1`. If the stored shape ever changes incompatibly, bump the key rather than migrating.
 
 ## Standards this project depends on
-- [[project-setup]] — repo structure, git conventions, documentation rules.
+- [[coding-project]] — repo structure, git conventions, documentation rules.
 - **Hosting exception:** this project uses **GitHub** as its origin remote and **GitHub Pages** as its host, rather than the Frosty bare-repo standard. GitHub Pages serves directly from the repo, so the code must live on GitHub. See the decision log.
 
 ## Decisions
