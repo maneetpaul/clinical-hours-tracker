@@ -1,6 +1,8 @@
 # clinical-hours-tracker — Project Guide
 
 ## What this is
+**Moved.** The calculator now lives on the Sessions website as `hours.html` (repo `sessions-site`, the `website/` folder in therapist-session-timers). This repo only forwards the old address there, handing over any numbers saved in the visitor's browser. If the Sessions site changes address, update both links in `index.html`. The sections below describe the calculator as it was here.
+
 A single-page web tool that helps MFT graduate students track total and relational hours toward their program's graduation requirements. You fill in four boxes (hours so far, optional weekly caseload) and pick a deadline; the answer appears directly below: the weekly pace needed and, from caseload, an estimated finish month. No account, no backend, nothing leaves the browser; numbers persist in `localStorage`.
 
 Audience includes older, non-tech-savvy students, and it must keep working after the original author leaves the program — favour plain labelled inputs and plain language over cleverness.

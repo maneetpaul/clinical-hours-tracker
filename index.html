@@ -2,164 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MFT Hours Tracker</title>
-  <meta name="description" content="See your weekly pace toward your MFT program's total and relational hour requirements. No account, nothing leaves your browser.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MFT Hours Tracker has moved</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
-  <link rel="stylesheet" href="style.css?v=9">
+  <script>
+    // Browsers keep saved numbers per site, so pass them along after the #,
+    // which is never sent to a server. hours.js on the new page picks them up.
+    const NEW = 'https://maneetpaul.github.io/sessions-site/hours.html';
+    let saved = null;
+    try { saved = localStorage.getItem('mft-hours:v1'); } catch (e) {}
+    location.replace(NEW + (saved ? '#saved=' + encodeURIComponent(saved) : ''));
+  </script>
 </head>
 <body>
-
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <!-- Genogram-style mark: two people joined by a relationship line -->
-      <svg viewBox="0 0 34 22" aria-hidden="true">
-        <rect x="1.5" y="4.5" width="13" height="13" rx="2.5" fill="none" stroke="var(--total)" stroke-width="3"/>
-        <circle cx="26" cy="11" r="6.5" fill="none" stroke="var(--rel)" stroke-width="3"/>
-        <path d="M14.5 11h5" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      MFT Hours Tracker
-    </div>
-  </header>
-  <p class="intro">Fill in the boxes. Your answer shows up right below.</p>
-
-  <!-- Step one: the form -->
-  <section class="card" aria-labelledby="formTitle">
-    <div class="card-head">
-      <h2 class="card-title" id="formTitle">Your numbers</h2>
-      <button type="button" class="pill-btn" id="clearAll" hidden>Clear all</button>
-    </div>
-    <div class="fields">
-      <div class="field">
-        <label for="totalHours">Total hours so far</label>
-        <div class="box"><input type="number" id="totalHours" min="0" step="any" inputmode="decimal" placeholder="0"><span class="of">of <span id="reqTotalLabel">500</span></span></div>
-      </div>
-      <div class="field">
-        <label for="relHours">Relational hours so far</label>
-        <div class="box"><input type="number" id="relHours" min="0" step="any" inputmode="decimal" placeholder="0"><span class="of">of <span id="reqRelLabel">250</span></span></div>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="field">
-        <label for="totalClients">Total clients each week</label>
-        <div class="box"><input type="number" id="totalClients" min="0" step="1" inputmode="numeric" placeholder="0"></div>
-        <span class="hint">Everyone you see, including relational clients. Optional.</span>
-      </div>
-      <div class="field">
-        <label for="relClients">Relational clients each week</label>
-        <div class="box"><input type="number" id="relClients" min="0" step="1" inputmode="numeric" placeholder="0"></div>
-        <span class="hint">Only the relational clients from your total. Optional.</span>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="field deadline">
-        <label id="deadlineLabel">Your deadline</label>
-        <div class="segmented" role="group" aria-labelledby="deadlineLabel">
-          <button type="button" data-preset="next" id="presetNext">June 1</button>
-          <button type="button" data-preset="following" id="presetFollowing">June 1</button>
-          <button type="button" data-preset="custom">Other date</button>
-        </div>
-        <input class="date-input" type="date" id="customDate" aria-label="Pick your deadline" hidden>
-      </div>
-    </div>
-    <div class="form-foot">
-      <button type="button" class="text-btn" id="openReqs">Does your program need different totals?</button>    </div>
-  </section>
-
-  <!-- Step two: the answer -->
-  <section class="card answer" id="answer" aria-live="polite" aria-labelledby="headline">
-    <div class="empty" id="emptyState">
-      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="17" opacity="0.25"/><path d="M20 27V13M14 19l6-6 6 6"/></svg>
-      <span>Enter your total hours above and your pace will appear here.</span>
-    </div>
-
-    <div id="result" hidden>
-      <div class="answer-top">
-        <div class="eyebrow" id="eyebrow"></div>
-        <h2 class="headline" id="headline"></h2>
-        <p class="subline" id="subline"></p>
-      </div>
-    </div>
-
-    <div class="req total" id="row-total" hidden>
-      <div class="req-row">
-        <span class="req-name">Total hours</span>
-        <span class="req-count" id="count-total"></span>
-      </div>
-      <div class="bar" aria-hidden="true"><i id="bar-total" style="width:0"></i></div>
-      <div class="req-pace"><span id="pace-total"></span><span class="chip" id="chip-total" hidden></span></div>
-    </div>
-
-    <div class="req rel" id="row-rel" hidden>
-      <div class="req-row">
-        <span class="req-name">Relational hours</span>
-        <span class="req-count" id="count-rel"></span>
-      </div>
-      <div class="bar" aria-hidden="true"><i id="bar-rel" style="width:0"></i></div>
-      <div class="req-pace"><span id="pace-rel"></span><span class="chip" id="chip-rel" hidden></span></div>
-    </div>
-  </section>
-
-  <details class="how">
-    <summary>How this works</summary>
-    <ul>
-      <li>Hours needed each week = hours left ÷ weeks until your deadline.</li>
-      <li>Each client you see counts as about one hour a week. Your finish month assumes your caseload stays about the same, so treat it as a rough guide.</li>
-      <li>Relational hours count toward your total hours.</li>
-      <li>Your numbers are saved on this device only. Nothing is sent anywhere, and there is no account.</li>
-    </ul>
-  </details>
-
-  <footer class="footer">
-    <section class="more" aria-labelledby="moreTitle">
-      <h2 id="moreTitle">Two more ways I can help you</h2>
-      <div class="more-grid">
-        <article class="more-item sessions">
-          <span class="more-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M10 2.5h4"/></svg>
-          </span>
-          <h3>Sessions</h3>
-          <p>An iPhone and Apple Watch timer for your therapy sessions, so you never have to look at the clock.</p>
-          <a href="https://apps.apple.com/us/app/sessions-therapist-timer/id6786839255" target="_blank" rel="noopener">Get it on the App Store</a>
-        </article>
-        <article class="more-item tmt">
-          <span class="more-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>
-          </span>
-          <h3>Therapy Meets Tech</h3>
-          <p>My Substack about where technology and therapy meet, drawing on the ten years I spent in tech before entering MFT.</p>
-          <a href="https://therapymeetstech.substack.com" target="_blank" rel="noopener">Read it on Substack</a>
-        </article>
-      </div>
-    </section>
-    <p class="tagline">Made for MFT students, by an MFT student ❤️<span class="sep" aria-hidden="true">·</span><a href="https://github.com/maneetpaul/clinical-hours-tracker" target="_blank" rel="noopener">Source</a></p>
-  </footer>
-</div>
-
-<dialog id="reqDialog" aria-labelledby="reqTitle">
-  <form class="dlg" method="dialog">
-    <h2 id="reqTitle">Program totals</h2>
-    <p>Most programs use 500 total and 250 relational hours. Change these only if yours is different.</p>
-    <div class="fields">
-      <div class="field">
-        <label for="reqTotal">Total hours</label>
-        <div class="box"><input type="number" id="reqTotal" min="1" inputmode="numeric"></div>
-      </div>
-      <div class="field">
-        <label for="reqRel">Relational hours</label>
-        <div class="box"><input type="number" id="reqRel" min="1" inputmode="numeric"></div>
-      </div>
-    </div>
-    <button class="btn" value="done">Done</button>
-  </form>
-</dialog>
-
-<script src="app.js?v=9"></script>
+  <p>The MFT hours calculator has moved. <a href="https://maneetpaul.github.io/sessions-site/hours.html">Open it at its new address</a>.</p>
 </body>
 </html>
