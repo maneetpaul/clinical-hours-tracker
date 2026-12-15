@@ -7,7 +7,7 @@ A single-page web tool that helps MFT graduate students track total and relation
 
 Audience includes older, non-tech-savvy students, and it must keep working after the original author leaves the program — favour plain labelled inputs and plain language over cleverness.
 
-Live at https://maneetpaul.github.io/clinical-hours-tracker. Status: deployed and in active use.
+Live at https://maneetpaul.github.io/clinical-hours-tracker. Status: forwarding since 2026-12-15. Keep this GitHub repo public: making it private takes the forward down.
 
 ## Working rules
 
