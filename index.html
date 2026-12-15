@@ -8,13 +8,13 @@
   <script>
     // Browsers keep saved numbers per site, so pass them along after the #,
     // which is never sent to a server. hours.js on the new page picks them up.
-    const NEW = 'https://maneetpaul.github.io/sessions-site/hours.html';
+    const NEW = 'https://trysessions.app/hours.html';
     let saved = null;
     try { saved = localStorage.getItem('mft-hours:v1'); } catch (e) {}
     location.replace(NEW + (saved ? '#saved=' + encodeURIComponent(saved) : ''));
   </script>
 </head>
 <body>
-  <p>The MFT hours calculator has moved. <a href="https://maneetpaul.github.io/sessions-site/hours.html">Open it at its new address</a>.</p>
+  <p>The MFT hours calculator has moved. <a href="https://trysessions.app/hours.html">Open it at its new address</a>.</p>
 </body>
 </html>
